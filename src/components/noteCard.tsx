@@ -1,21 +1,20 @@
-import { getAllNotes } from "../utils/local-data";
 import { formatDate } from "../utils";
-
-const NoteCard = () => {
-  const notes = getAllNotes();
-
+import type { Note } from "../utils/schema";
+import { Link } from "react-router";
+const NoteCard = ({ note }: { note: Note }) => {
   return (
-    <div className="grid grid-cols-1 gap-4 p-2 md:p-4 grid-flow-row md:grid-cols-2 lg:grid-cols-3 max-w-7xl mx-auto">
-      {notes.map((note) => (
-        <div key={note.id} className="p-4 border rounded-md shadow-sm min-h-60">
-          <h2 className="text-2xl font-bold">{note.title}</h2>
-          <p className="text-sm text-gray-500">
-            {formatDate(new Date(note.createdAt))}
-          </p>
-          <p className="mt-2">{note.body}</p>
-        </div>
-      ))}
-    </div>
+    <Link
+      to={`/notes/${note.id}`}
+      className="p-4 border rounded-md shadow-sm min-h-60 flex flex-col justify-between"
+    >
+      <div>
+        <h2 className="text-2xl font-bold">{note.title}</h2>
+        <p className="text-sm text-gray-500">
+          {formatDate(new Date(note.createdAt))}
+        </p>
+        <p className="mt-2">{note.body}</p>
+      </div>
+    </Link>
   );
 };
 

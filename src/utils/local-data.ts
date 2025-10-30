@@ -92,6 +92,7 @@ function unarchiveNote(id: Note['id']) {
   });
 }
 
+
 function editNote({ id, title, body }: Note) {
   const noteToEdit: Note | undefined = notes.find((note) => note.id === id);
   if (!noteToEdit) return;
