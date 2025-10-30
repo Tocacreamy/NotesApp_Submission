@@ -4,6 +4,7 @@ import MainLayout from "./layouts/mainLayout.tsx";
 import AddNote from "./components/addNote.tsx";
 import ArchiveNote from "./components/archivedNotesContainer.tsx";
 import DetailNote from "./components/detailNote.tsx";
+import NotFoundPage from "./components/notFoundPage.tsx";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
         <Route path="/add" element={<AddNote />} />
         <Route path="/archive" element={<ArchiveNote />} />
       </Route>
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }

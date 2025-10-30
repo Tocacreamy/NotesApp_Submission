@@ -1,5 +1,5 @@
 import { Link, useParams, useNavigate } from "react-router";
-import { archiveNote, deleteNote, getNote } from "../utils/local-data";
+import { archiveNote, deleteNote, getNote, unarchiveNote } from "../utils/local-data";
 import { formatDate } from "../utils";
 import {
   BiArchiveIn,
@@ -14,7 +14,11 @@ const DetailNote = () => {
   const navigate = useNavigate();
 
   const handleArchive = () => {
-    archiveNote(id!);
+    if (note?.archived) {
+      unarchiveNote(id!);
+    } else {
+      archiveNote(id!);
+    }
     navigate("/");
   };
 
